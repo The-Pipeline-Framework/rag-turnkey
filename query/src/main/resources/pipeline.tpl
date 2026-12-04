@@ -53,15 +53,10 @@ java org.pipelineframework.examples.rag.query.domain
 
 pipeline of Answer: main
   prepare Question using QuestionEmbeddingRequestService
-    as "Prepare embedding"
   query EmbeddingRequest using embedder.embed@1 (capture = [itemId, text])
-    as "Embed question"
   prepare EmbeddingResult using VectorSearchRequestService
-    as "Prepare vector search"
   query VectorSearchRequest using vectors.search@1 (capture = [queryId, queryText, values, limit])
-    as "Search vectors"
   build VectorSearchResult using RetrievedContextService
-    as "Build retrieved context"
   query RetrievedContext using answer-model.decide@1 (
     capture = [questionId, question, chunks],
     config = (
@@ -69,6 +64,4 @@ pipeline of Answer: main
       completion = (field = draft, questionId = questionId, question = question, chunks = chunks)
     )
   )
-    as "Draft answer"
-  validate AnswerCandidate using ValidateCitationsService
-    as "Validate citations"
+  validateCitations AnswerCandidate

@@ -46,20 +46,13 @@ java org.pipelineframework.examples.rag.indexer.domain
 pipeline of IndexReceipt: main
   from document-inbox via DocumentObjectMapper
   pipeline DocumentFile using document-text-extraction
-    as "Extract document text"
-  chunk ExtractedDocument using ChunkDocumentService
-    as "Chunk document"
+  chunkDocument ExtractedDocument
   prepare Chunk* using ChunkEmbeddingRequestService
-    as "Prepare embedding"
   query EmbeddingRequest* using embedder.embed@1 (capture = [itemId, text])
-    as "Embed chunk"
   prepare EmbeddingResult* using VectorUpsertRequestService
-    as "Prepare vector upsert"
   command VectorUpsertRequest* using vectors.upsert@1 (
     id = VectorUpsertCommandIdGenerator,
     duplicates = return_recorded,
     config = ()
   )
-    as "Upsert vector"
   build VectorUpsertResult* using IndexReceiptService
-    as "Build index receipt"
