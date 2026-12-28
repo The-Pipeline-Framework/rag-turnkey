@@ -44,7 +44,6 @@
         <tpf.release.skip>true</tpf.release.skip>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <enablePreview>true</enablePreview>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.version>4.0.1</quarkus.platform.version>
@@ -131,7 +130,6 @@
                     <version>3.14.0</version>
                     <configuration>
                         <release>21</release>
-                        <enablePreview>true</enablePreview>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -139,9 +137,6 @@
                     <artifactId>quarkus-maven-plugin</artifactId>
                     <version>${quarkus.platform.version}</version>
                     <extensions>true</extensions>
-                    <configuration>
-                        <jvmArgs>--enable-preview</jvmArgs>
-                    </configuration>
                     <executions>
                         <execution>
                             <goals>
@@ -158,7 +153,7 @@
                     <version>3.5.1</version>
                     <configuration>
                         <useSystemClassLoader>true</useSystemClassLoader>
-                        <argLine>@{argLine} ${surefireArgLine} --enable-preview -XX:+EnableDynamicAgentLoading</argLine>
+                        <argLine>@{argLine} ${surefireArgLine} -XX:+EnableDynamicAgentLoading</argLine>
                     </configuration>
                 </plugin>
                 <plugin>
